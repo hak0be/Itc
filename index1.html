@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discover the Philippines</title>
+<link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+<header>
+  <nav>
+    <a class="brand" href="#top">Discover <span>PH</span></a>
+    <ul>
+      <li><a href="#discover">Discover More</a></li>
+      <li><a href="#deals">Travel Deals</a></li>
+      <li><a href="#next">Destinations</a></li>
+      <li><a href="#contact">Contact Us!</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+    <div class="hero-slide">
+
+    <img src="1.jpg" alt="Philippines destination 1">
+  </div>
+  <div class="hero-slide">
+    <img src="2.jpg" alt="Philippines destination 2">
+  </div>
+  <div class="hero-slide">
+    <img src="3.jpg" alt="Philippines destination 3">
+  </div>
+
+  <div class="wrap">
+    <h1>MABUHAY!</h1>
+    <h2>Your journey across the Philippines starts here.</h2>
+    <a class="btn" href="#deals">See Travel Deals</a>
+  </div>
+</section>
+
+<section class="campaign" id="discover">
+  <div class="wrap">
+    <span class="tag">Are we all ready?!</span>
+    <h2>Live, Love, Laugh, Philippines!</h2>
+    <p>Welcome to Discover the Philippines, a travel website made to help you explore the country's best destinations. The Philippines is home to more than 7,000 islands, with white sand beaches, clear lagoons, rice terraces, waterfalls and lively local culture.</p>
+    <p><strong>Discover more. And love the Philippines, all over again.</strong></p>
+  </div>
+</section>
+
+<section class="deals" id="deals">
+  <div class="wrap">
+    <h2>Special Travel Deals</h2>
+    <p>From homey hotels to exquisite experiences, there's a bargain for every budget.</p>
+    <div class="filters">
+      <select id="cat"><option value="">All categories</option><option>Hotel</option><option>Tour</option><option>Dining</option><option>Transport</option></select>
+      <select id="loc"><option value="">All locations</option><option>Boracay</option><option>Palawan</option><option>Cebu</option><option>Baguio</option></select>
+    </div>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>Category</th><th>Location</th><th>Discount</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="note">Prices subject to increase without prior notice.</p>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap">
+    <h2>See What's Next</h2>
+    <p>Want to add more excitement to your itinerary? Pick your next stop.</p>
+    <div class="grid">
+      <a class="card c1" href="https://www.tourism.gov.ph/destination/cordillera-administrative-region/baguio-city/"><h3>Boracay</h3><p>White sand and sunsets</p></a>
+      <a class="card c2" href="https://www.tourism.gov.ph/destination/mimaropa/palawan/"><h3>Palawan</h3><p>Lagoons and island hopping</p></a>
+      <a class="card c3" href="https://tourism.cebu.gov.ph/"><h3>Cebu</h3><p>Waterfalls, diving and food</p></a>
+      <a class="card c4" href="https://www.tourism.gov.ph/destination/cordillera-administrative-region/ifugao/"><h3>Banaue</h3><p>Terraces in the clouds</p></a>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h4>Contact Us!</h4>
+    <h3><a href="tel:+639513697239"> Give us a Call! </a></h3>     <h3><a href="mailto:jg2816763@gmail.con"> Email Us! </a></h3>
+    <details>
+      <summary>Data Privacy Notice</summary>
+      <p>Website created by Jacob Roel S. Garcia and Mhelgem Landicho. No copy right is intended. For final project requirement purpose only.</p>
+    </details>
+    <p>© 2026 Batangas State University / BSIT 1114</p>
+  </div>
+</footer>
+
+<script>
+  const deals = [
+    { cat:"Hotel",     loc:"Boracay", off:"20% off" },
+    { cat:"Tour",      loc:"Palawan", off:"15% off island hopping" },
+    { cat:"Dining",    loc:"Cebu",    off:"10% off" },
+    { cat:"Transport", loc:"Baguio",  off:"Free shuttle" },
+    { cat:"Hotel",     loc:"Palawan", off:"25% off" },
+    { cat:"Tour",      loc:"Cebu",    off:"Buy 1 get 1" }
+  ];
+  const rows = document.getElementById("rows");
+  const cat = document.getElementById("cat");
+  const loc = document.getElementById("loc");
+
+  function render() {
+    const list = deals.filter(d => (!cat.value || d.cat === cat.value) && (!loc.value || d.loc === loc.value));
+    rows.innerHTML = list.length
+      ? list.map(d => `<tr><td>${d.cat}</td><td>${d.loc}</td><td class="off">${d.off}</td></tr>`).join("")
+      : `<tr><td colspan="3">No deals match your filters.</td></tr>`;
+  }
+  cat.onchange = loc.onchange = render;
+  render();
+
+  const slides = document.getElementsByClassName("hero-slide");
+let slideIndex = 0;
+
+function nextSlide() {
+  const current = slides[slideIndex];
+  slideIndex = (slideIndex + 1) % slides.length;
+  const next = slides[slideIndex];
+
+  next.style.transition = "none";
+  next.style.transform = "translateX(100%)";
+  next.offsetWidth;                  // force reflow
+  next.style.transition = "";
+
+  current.style.transform = "translateX(-100%)";
+  next.style.transform = "translateX(0)";
+}
+
+slides[0].style.transform = "translateX(0)";
+setInterval(nextSlide, 4000);
+</script>
+</body>
+</html>
